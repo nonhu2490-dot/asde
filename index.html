@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>JS Barbearia — Nova Iguaçu, RJ</title>
+    <meta
+      name="description"
+      content="JS Barbearia em Comendador Soares, Nova Iguaçu - RJ. Cortes precisos, barba na navalha, planos mensais e agendamento online em tempo real."
+    />
+    <meta property="og:title" content="JS Barbearia — Nova Iguaçu, RJ" />
+    <meta
+      property="og:description"
+      content="Cortes precisos, barba bem cuidada e atendimento com hora marcada em Comendador Soares, Nova Iguaçu - RJ."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JS Barbearia" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JS Barbearia — Nova Iguaçu, RJ" />
+    <meta
+      name="twitter:description"
+      content="Cortes precisos, barba bem cuidada e atendimento com hora marcada em Comendador Soares, Nova Iguaçu - RJ."
+    />
+    <meta name="theme-color" content="#0A0A0A" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="JS Barbearia" />
+    <script>
+      try {
+        if (localStorage.getItem('js_user_theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+          var tc = document.querySelector('meta[name="theme-color"]');
+          if (tc) tc.setAttribute('content', '#FAFAFA');
+        }
+      } catch (e) {}
+    </script>
+    <link rel="preload" as="image" href="/logo.jpg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BarberShop",
+        "name": "JS BARBEARIA",
+        "description": "Somos a barbearia que busca o melhor estilo visual adequado para cada cliente.",
+        "image": "/logo.jpg",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Rua Alcindo Rafael 191",
+          "addressLocality": "Nova Iguaçu",
+          "addressRegion": "RJ",
+          "addressCountry": "BR"
+        },
+        "paymentAccepted": "Crédito, Débito, Dinheiro, Pix, Saldo do cliente",
+        "sameAs": [
+          "https://instagram.com/jsbarbearia"
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Tuesday",
+            "opens": "10:00",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Tuesday",
+            "opens": "13:00",
+            "closes": "18:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Thursday",
+            "opens": "10:00",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Thursday",
+            "opens": "14:00",
+            "closes": "21:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Friday",
+            "opens": "09:00",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Friday",
+            "opens": "13:00",
+            "closes": "21:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "14:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-white text-neutral-950 dark:bg-[#0A0A0A] dark:text-neutral-50 antialiased selection:bg-[#D4AF37]/25 selection:text-[#D4AF37]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

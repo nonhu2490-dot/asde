@@ -1,0 +1,186 @@
+{
+  "entities": {
+    "ShopConfig": {
+      "title": "ShopConfig",
+      "description": "Global barbershop branding, theme, contact links, and accepted payment methods.",
+      "type": "object",
+      "properties": {
+        "shopName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slogan": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 200 },
+        "logoUrl": { "type": "string", "minLength": 1, "maxLength": 500000 },
+        "defaultTheme": { "type": "string", "enum": ["dark", "light"] },
+        "whatsappNumber": { "type": "string", "minLength": 8, "maxLength": 25 },
+        "whatsappUrl": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "instagramUrl": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "instagramHandle": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "paymentMethods": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopName", "slogan", "address", "logoUrl", "defaultTheme", "whatsappNumber", "whatsappUrl", "instagramUrl", "instagramHandle", "paymentMethods", "updatedAt"]
+    },
+    "BusinessHour": {
+      "title": "BusinessHour",
+      "description": "Opening hours for a single day of the week.",
+      "type": "object",
+      "properties": {
+        "dayKey": { "type": "string", "pattern": "^(dom|seg|ter|qua|qui|sex|sab)$" },
+        "dayIndex": { "type": "number" },
+        "dayName": { "type": "string", "minLength": 3, "maxLength": 30 },
+        "isOpen": { "type": "boolean" },
+        "intervals": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dayKey", "dayIndex", "dayName", "isOpen", "intervals", "updatedAt"]
+    },
+    "Professional": {
+      "title": "Professional",
+      "description": "Barber profile visible on the booking page.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "role": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "bio": { "type": "string", "maxLength": 300 },
+        "photoUrl": { "type": "string", "maxLength": 500000 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "role", "bio", "photoUrl", "active", "updatedAt"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Barbershop service offering with duration and price.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "price": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "price", "durationMinutes", "active", "updatedAt"]
+    },
+    "Plan": {
+      "title": "Plan",
+      "description": "Monthly subscription plan for recurring haircuts and beard care.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "includedServices": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "price": { "type": "number" },
+        "billingCycle": { "type": "string", "minLength": 2, "maxLength": 30 },
+        "description": { "type": "string", "maxLength": 400 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "includedServices", "price", "billingCycle", "description", "active", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Grooming product managed by admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 400 },
+        "price": { "type": "number" },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "imageUrl": { "type": "string", "maxLength": 500000 },
+        "stock": { "type": "number" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "price", "category", "imageUrl", "stock", "active", "updatedAt"]
+    },
+    "BookedSlot": {
+      "title": "BookedSlot",
+      "description": "Public non-PII schedule slot reservation used for real-time availability.",
+      "type": "object",
+      "properties": {
+        "appointmentId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "professionalId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "time": { "type": "string", "pattern": "^\\d{2}:\\d{2}$", "maxLength": 5 },
+        "durationMinutes": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appointmentId", "professionalId", "date", "time", "durationMinutes", "status", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Private appointment record containing client PII; readable and manageable only by admins.",
+      "type": "object",
+      "properties": {
+        "professionalId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "professionalName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "serviceId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "serviceName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "servicePrice": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "time": { "type": "string", "pattern": "^\\d{2}:\\d{2}$", "maxLength": 5 },
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "clientPhone": { "type": "string", "minLength": 8, "maxLength": 30 },
+        "clientEmail": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "paymentMethod": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["professionalId", "professionalName", "serviceId", "serviceName", "servicePrice", "durationMinutes", "date", "time", "clientName", "clientPhone", "clientEmail", "notes", "paymentMethod", "status", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin UID registry.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "pushEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "pushEnabled", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/shopConfig/{configId}": {
+      "schema": { "$ref": "ShopConfig" },
+      "description": "Publicly readable shop configuration; writable only by admin."
+    },
+    "/businessHours/{dayKey}": {
+      "schema": { "$ref": "BusinessHour" },
+      "description": "Publicly readable weekly hours; writable only by admin."
+    },
+    "/professionals/{professionalId}": {
+      "schema": { "$ref": "Professional" },
+      "description": "Publicly readable barber profiles; writable only by admin."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "Service" },
+      "description": "Publicly readable services catalog; writable only by admin."
+    },
+    "/plans/{planId}": {
+      "schema": { "$ref": "Plan" },
+      "description": "Publicly readable subscription plans; writable only by admin."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Publicly readable product catalog (initially empty); writable only by admin."
+    },
+    "/bookedSlots/{slotId}": {
+      "schema": { "$ref": "BookedSlot" },
+      "description": "Public non-PII time slot availability synchronized atomically with appointments."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "Appointment" },
+      "description": "Client bookings containing PII; publicly creatable with strict validation, readable/updatable/deletable only by admin."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "AdminUser" },
+      "description": "Admin role registry and push notification preferences."
+    }
+  }
+}
